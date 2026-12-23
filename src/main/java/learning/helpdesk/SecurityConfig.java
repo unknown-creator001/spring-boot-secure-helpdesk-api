@@ -35,12 +35,7 @@ class SecurityConfig {
     }
 
     Collection<org.springframework.security.core.GrantedAuthority> roles(Jwt token) {
-        // Claims can be missing or of an unexpected shape. Fail closed, never grant a default role.
-        Object claim = token.getClaims().get("realm_access");
-        if (!(claim instanceof Map<?,?> realm) || !(realm.get("roles") instanceof Collection<?> values))
-            return List.of();
-        return values.stream().filter(role -> "CUSTOMER".equals(role) || "AGENT".equals(role))
-            .map(role -> (org.springframework.security.core.GrantedAuthority)new SimpleGrantedAuthority("ROLE_"+role))
-            .toList();
+        // TODO: Map known realm roles to ROLE_* authorities; reject unexpected claims.
+        throw new UnsupportedOperationException("TODO implementation");
     }
 }

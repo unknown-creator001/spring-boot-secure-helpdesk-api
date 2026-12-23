@@ -26,12 +26,8 @@ class HelpdeskService {
     }
 
     Ticket get(UUID id, Authentication principal) {
-        Ticket ticket=tickets.get(id);
-        if(ticket==null) throw ApiException.missing("Ticket not found");
-        // A valid token alone is insufficient: protect every object from cross-user access.
-        if(!agent(principal) && !ticket.owner().equals(principal.getName()))
-            throw ApiException.forbidden("You cannot access this ticket");
-        return ticket;
+        // TODO: Find the ticket and enforce object ownership or agent authority.
+        throw new UnsupportedOperationException("TODO implementation");
     }
 
     List<Ticket> list(Authentication principal) {
@@ -40,12 +36,7 @@ class HelpdeskService {
     }
 
     Ticket resolve(UUID id, Authentication principal) {
-        // Defense in depth: enforce the agent role even if another caller bypasses the controller.
-        if(!agent(principal)) throw ApiException.forbidden("Agent role required");
-        return tickets.compute(id,(key,old)->{
-            if(old==null) throw ApiException.missing("Ticket not found");
-            if(old.status().equals("RESOLVED")) return old; // Repeating an action is harmless.
-            return new Ticket(old.id(),old.owner(),old.subject(),old.description(),"RESOLVED");
-        });
+        // TODO: Require an agent and atomically transition OPEN to RESOLVED.
+        throw new UnsupportedOperationException("TODO implementation");
     }
 }
